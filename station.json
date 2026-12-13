@@ -20,7 +20,7 @@
   "声：ティア（irodori-cpu / Irodori-TTS）／レン（AI音声）",
   "プレーヤー：myradio © 2026 monoradio102（MIT License）"
  ],
- "caster": "ティア＆レン",
+ "caster": "ティア",
  "audio": {
   "dir": "audio",
   "keep_days": 30
