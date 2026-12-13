@@ -7,19 +7,18 @@
 <link rel="icon" id="favicon" href="data:,">
 <script>if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add("embed")</script>
 <style>
-:root{--yellow:#ffd028;--red:#ff4468;--teal:#3fe0dc;--ink:#0c0e14;--cam:#161a26;--text:#f2f3f7;--muted:#8d93a8;--line:rgba(255,255,255,.13);
+:root{--yellow:#2e6da8;--red:#c94f74;--teal:#2e7fa8;--ink:#22304a;--cam:#eef4fb;--text:#22304a;--muted:#54657e;--line:rgba(34,48,74,.18);--pale-blue:#a8c8ec;--pale-pink:#f2b7c8;
   --jp:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;--mono:"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 /* no blue tap flash on phones (the stage and its buttons show their own state) */
 html{-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#07080c;color:var(--text);font-family:var(--jp)}
+body{margin:0;background:#f4f8fc;color:var(--text);font-family:var(--jp)}
 main{max-width:1280px;margin:0 auto;padding:16px}
 /* the 1920x1080 stage, scaled to the page width (1080x1920 on a phone held upright: see the end) */
-#frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:var(--ink)}
+#frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#fff;border:1px solid var(--line)}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;
-  background:radial-gradient(70% 60% at 30% 40%,rgba(63,224,220,.06),transparent 70%),
-    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px),
-    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px),var(--ink)}
+  background:repeating-linear-gradient(0deg,rgba(168,200,236,.16) 0 1px,transparent 1px 64px),
+    repeating-linear-gradient(90deg,rgba(168,200,236,.16) 0 1px,transparent 1px 64px),#fff}
 #stage>*{position:absolute}
 .brand{left:72px;top:40px;font:800 34px var(--jp);color:var(--yellow);letter-spacing:2px;display:flex;gap:22px;align-items:baseline}
 /* the station's logo (one-colour shapes): painted in the station's yellow through a mask, so any logo fits the dark stage */
@@ -32,32 +31,32 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 /* the date is also the episode picker: a pill that opens a list of the episodes */
 .epsel{position:relative;align-self:center;letter-spacing:normal;display:flex;align-items:center;gap:10px}
 /* one episode back (older) / forward (newer), either side of the date */
-.epnav{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:rgba(22,25,35,.6);display:grid;place-items:center;
+.epnav{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:rgba(255,255,255,.75);display:grid;place-items:center;
   cursor:pointer;padding:0;transition:border-color .2s,background .2s,opacity .2s}
 .epnav::before{content:"";width:10px;height:10px;border-left:3px solid var(--text);border-bottom:3px solid var(--text);transform:translateX(2px) rotate(45deg)}
 #epNext::before{transform:translateX(-2px) rotate(-135deg)}
-.epnav:hover:not(:disabled){border-color:var(--yellow);background:rgba(255,208,40,.08)}
+.epnav:hover:not(:disabled){border-color:var(--yellow);background:rgba(168,200,236,.08)}
 .epnav:hover:not(:disabled)::before{border-color:var(--yellow)}
 .epnav:disabled{opacity:.25;cursor:default}
 .epnav[hidden]{display:none}
 #sdate{display:flex;align-items:center;gap:14px;padding:5px 6px 5px 20px;margin-left:-4px;border:2px solid var(--line);border-radius:999px;
-  background:rgba(22,25,35,.6);color:var(--text);font:600 26px var(--jp);letter-spacing:1px;cursor:pointer;transition:border-color .2s,background .2s}
-#sdate i{width:34px;height:34px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  background:rgba(255,255,255,.75);color:var(--text);font:600 26px var(--jp);letter-spacing:1px;cursor:pointer;transition:border-color .2s,background .2s}
+#sdate i{width:34px;height:34px;border-radius:50%;background:var(--pale-blue);display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 #sdate i::before{content:"";width:9px;height:9px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateY(-2px) rotate(45deg)}
-#sdate:hover:not(:disabled),.epsel.open #sdate{border-color:var(--yellow);background:rgba(255,208,40,.08)}
+#sdate:hover:not(:disabled),.epsel.open #sdate{border-color:var(--yellow);background:rgba(168,200,236,.08)}
 .epsel.open #sdate i{transform:rotate(180deg)}
 #sdate:disabled{border-color:transparent;background:none;cursor:default;padding-left:4px;color:var(--muted)}
 #sdate:disabled i{display:none}
 #eplist{position:absolute;left:-4px;top:calc(100% + 14px);z-index:30;width:860px;max-height:640px;overflow:auto;padding:12px;
-  background:#0e1017;border:2px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.6);
+  background:#fff;border:2px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(34,48,74,.18);
   display:flex;flex-direction:column;gap:4px;opacity:0;visibility:hidden;transform:translateY(-10px);
   transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility .2s}
 .epsel.open #eplist{opacity:1;visibility:visible;transform:none}
 #eplist .hd{font:700 20px var(--mono);color:var(--muted);letter-spacing:4px;padding:8px 18px 6px}
 #eplist button{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr) auto;align-items:center;gap:24px;padding:14px 20px;
   border:0;border-radius:14px;background:none;color:var(--text);text-align:left;cursor:pointer}
-#eplist button:hover,#eplist button:focus-visible{background:rgba(255,255,255,.06);outline:none}
-#eplist button[aria-selected=true]{background:rgba(255,208,40,.1)}
+#eplist button:hover,#eplist button:focus-visible{background:rgba(168,200,236,.18);outline:none}
+#eplist button[aria-selected=true]{background:rgba(168,200,236,.1)}
 #eplist button[aria-selected=true]::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:5px;border-radius:3px;background:var(--yellow)}
 #eplist .dt{display:flex;flex-direction:column;align-items:center;font:700 34px var(--mono);color:var(--yellow);line-height:1.1}
 #eplist .dt small{font:700 17px var(--mono);color:var(--muted);letter-spacing:3px;margin-top:6px}
@@ -65,38 +64,38 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 #eplist button[aria-selected=true] .tt{color:var(--yellow)}
 #eplist .ln{font:600 22px var(--mono);color:var(--muted)}
 /* the language of the episode (when it comes in more than one) */
-.langsw{display:flex;align-self:center;margin-left:8px;padding:4px;border:2px solid var(--line);border-radius:999px;background:rgba(22,25,35,.6);letter-spacing:normal}
+.langsw{display:flex;align-self:center;margin-left:8px;padding:4px;border:2px solid var(--line);border-radius:999px;background:rgba(255,255,255,.75);letter-spacing:normal}
 .langsw[hidden]{display:none}
 .langsw button{border:0;border-radius:999px;background:none;color:var(--muted);font:700 22px var(--mono);letter-spacing:2px;padding:6px 16px;cursor:pointer}
 .langsw button:hover{color:var(--text)}
-.langsw button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+.langsw button[aria-pressed=true]{background:var(--pale-blue);color:var(--ink)}
 .brand::after{content:"";position:absolute;left:0;top:56px;width:120px;height:4px;background:var(--yellow)}
 .onair{right:72px;top:44px;font:700 22px var(--mono);letter-spacing:3px;color:var(--muted);display:flex;gap:12px;align-items:center;
   border:2px solid var(--line);border-radius:999px;padding:6px 18px;transition:color .3s,border-color .3s}
 .onair i{width:14px;height:14px;border-radius:50%;background:var(--muted)}
-.playing .onair{color:var(--red);border-color:rgba(255,68,104,.6)}
+.playing .onair{color:var(--red);border-color:rgba(201,79,116,.55)}
 .playing .onair i{background:var(--red);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
 /* left panel */
 /* the table of contents on the left edge: one number per topic, the current one lit; click to jump there */
 #toc{left:34px;top:150px;width:68px;display:flex;flex-direction:column;gap:14px}
 #toc{transition:width .45s cubic-bezier(.2,.8,.2,1)}
-#toc button{display:flex;align-items:center;gap:18px;height:68px;border:2px solid var(--line);border-radius:12px;background:rgba(22,25,35,.82);
+#toc button{display:flex;align-items:center;gap:18px;height:68px;border:2px solid var(--line);border-radius:12px;background:rgba(255,255,255,.9);
   color:var(--muted);font:700 28px var(--mono);cursor:pointer;padding:0 0 0 17px;overflow:hidden;white-space:nowrap;text-align:left;
   transition:background .2s,color .2s,border-color .2s}
 #toc button span{font:700 30px var(--jp);opacity:0;transition:opacity .25s}
 #toc button:hover{border-color:var(--yellow);color:var(--yellow)}
-#toc button.cur{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+#toc button.cur{background:var(--pale-pink);border-color:var(--pale-pink);color:var(--ink)}
 #panel li[data-seg]{cursor:pointer}
 #panel li[data-seg]:hover{color:var(--yellow)}
 /* every point opens its detail right under it on a click (and closes it again); "詳細なし" when the script has none */
 #panel li.more{cursor:pointer}
 #panel li.more:hover .pt,#panel li.more.open .pt{color:var(--yellow)}
-#panel li .detail p.none{color:var(--muted);background:rgba(255,255,255,.04);border-left-color:var(--line)}
+#panel li .detail p.none{color:var(--muted);background:rgba(168,200,236,.14);border-left-color:var(--line)}
 #panel li .detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
 #panel li .detail>div{overflow:hidden}
-#panel li .detail p{margin:14px 0 0;padding:14px 22px;font-size:30px;line-height:1.55;color:#d6d8e0;font-weight:500;
-  background:rgba(255,208,40,.07);border-left:4px solid var(--yellow);border-radius:6px}
+#panel li .detail p{margin:14px 0 0;padding:14px 22px;font-size:30px;line-height:1.55;color:#33455f;font-weight:500;
+  background:rgba(168,200,236,.07);border-left:4px solid var(--yellow);border-radius:6px}
 #panel li.open .detail{grid-template-rows:1fr}
 /* making room: what the viewer reaches for grows, and the rest shrinks or steps aside
    - contents (hover): the list opens with the titles, the panel shrinks to its right
@@ -114,7 +113,7 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 #stage.has-card:has(#card:hover) #cam{left:1530px;top:632px;width:358px;height:307px}
 #stage.has-card:has(#card:hover) #wx{opacity:0;pointer-events:none}
 }
-#panel{left:130px;top:150px;width:830px;height:780px;overflow:hidden;background:rgba(22,25,35,.82);border:1px solid var(--line);border-radius:18px;padding:56px 56px 40px}
+#panel{left:130px;top:150px;width:830px;height:780px;overflow:hidden;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:18px;padding:56px 56px 40px}
 #panel .tag{font:700 28px var(--mono);color:var(--yellow);letter-spacing:4px;display:flex;align-items:center;gap:16px}
 #panel .tag::before{content:"";width:8px;height:34px;background:var(--red)}
 #panel h2{font-size:66px;line-height:1.28;margin:28px 0 40px;font-weight:800;word-break:auto-phrase;text-wrap:balance}
@@ -132,13 +131,13 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 #panel button.head:hover{color:var(--yellow)}
 #panel button.head.copied{animation:copied .6s ease-out}
 #tip{position:fixed;z-index:50;transform:translate(-50%,-140%);pointer-events:none;opacity:0;white-space:nowrap;
-  font:700 13px/1 var(--jp);color:var(--ink);background:var(--yellow);padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  font:700 13px/1 var(--jp);color:var(--ink);background:var(--pale-pink);padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #tip.go{animation:tip 1.3s ease-out}
 @keyframes tip{0%{opacity:0;transform:translate(-50%,-110%)}15%,70%{opacity:1;transform:translate(-50%,-150%)}100%{opacity:0;transform:translate(-50%,-170%)}}
 @keyframes copied{30%{opacity:.35}}
 #panel .closing-title{font-size:44px;line-height:1.5;color:var(--text);font-weight:700}
 #panel a.pick{display:block;margin-top:34px;border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--text);text-decoration:none;
-  background:#0f1219;opacity:0;animation:rise .5s ease-out .4s forwards;transition:border-color .2s}
+  background:#eef4fb;opacity:0;animation:rise .5s ease-out .4s forwards;transition:border-color .2s}
 #panel a.pick img{display:block;width:100%;aspect-ratio:1.91;object-fit:cover}
 #panel a.pick span{display:block;padding:12px 20px;font:700 28px var(--jp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #panel a.pick span::before{content:"PICK";font:700 22px var(--mono);color:var(--yellow);letter-spacing:3px;margin-right:16px}
@@ -148,13 +147,13 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 .enter{animation:slide .45s ease-out}
 @keyframes slide{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
-/* the camera with her in it: big for the opening and closing, small (bottom right) while a news item shows its link card */
+/* the voice panel (waveform): big for the opening and closing, small (bottom right) while a news item shows its link card */
 #cam{left:992px;top:150px;width:896px;height:768px;background:var(--cam);border-radius:6px;
   transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1)}
 .has-card #cam{left:1411px;top:530px;width:477px;height:409px}
-/* today's weather, in the room left of her small camera (while a news item shows its link card); a click: the viewer's own area */
+/* today's weather, in the room left of the small voice panel (while a news item shows its link card); a click: the viewer's own area */
 #wx{left:992px;top:530px;width:395px;height:409px;padding:26px 28px 20px;text-align:left;cursor:default;
-  background:rgba(22,25,35,.82);border:1px solid var(--line);border-radius:14px;color:var(--text);font-family:var(--jp);
+  background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:14px;color:var(--text);font-family:var(--jp);
   opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1),border-color .2s}
 .has-card #wx{opacity:1;pointer-events:auto;transform:none}
 #wx .body{display:flex;flex-direction:column;height:100%}
@@ -165,19 +164,19 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 #wx .place span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #wx .place i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;transition:transform .3s}
 #wx .place i::before{content:"";width:7px;height:7px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateY(-1px) rotate(45deg)}
-#wx .place:hover,#wx.open .place{border-color:var(--yellow);background:rgba(255,208,40,.08)}
+#wx .place:hover,#wx.open .place{border-color:var(--yellow);background:rgba(168,200,236,.08)}
 #wx.open .place i{transform:rotate(180deg)}
 /* where the weather is for: the viewer's area (the browser asks first), or a city */
 #wxlist{position:absolute;right:-1px;bottom:calc(100% + 12px);z-index:30;width:420px;max-height:500px;overflow:auto;padding:10px;
-  background:#0e1017;border:2px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.6);
+  background:#fff;border:2px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(34,48,74,.18);
   display:flex;flex-direction:column;gap:2px;opacity:0;visibility:hidden;transform:translateY(10px);
   transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility .2s}
 #wx.open #wxlist{opacity:1;visibility:visible;transform:none}
 #wxlist .gh{font:700 17px var(--mono);color:var(--muted);letter-spacing:3px;padding:12px 16px 4px}
 #wxlist button{display:flex;align-items:center;gap:12px;padding:10px 16px;border:0;border-radius:10px;background:none;color:var(--text);
   font:700 24px var(--jp);text-align:left;cursor:pointer}
-#wxlist button:hover,#wxlist button:focus-visible{background:rgba(255,255,255,.06);outline:none}
-#wxlist button[aria-selected=true]{background:rgba(255,208,40,.1);color:var(--yellow)}
+#wxlist button:hover,#wxlist button:focus-visible{background:rgba(168,200,236,.18);outline:none}
+#wxlist button[aria-selected=true]{background:rgba(168,200,236,.1);color:var(--yellow)}
 #wxlist button.here{color:var(--teal)}
 #wxlist button.here svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
 #wx .now{display:flex;align-items:center;gap:18px;margin-top:18px}
@@ -197,60 +196,55 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 #wx .ft i{font-style:normal;color:var(--yellow)}
 #wx .msg{margin:auto 0;font-size:26px;font-weight:700;line-height:1.5;color:var(--muted)}
 /* the link card: the site's own share preview; the image is loaded from the site, text only if it cannot be */
-#card{left:992px;top:150px;width:896px;height:360px;display:flex;gap:20px;padding:18px;background:rgba(22,25,35,.92);
+#card{left:992px;top:150px;width:896px;height:360px;display:flex;gap:20px;padding:18px;background:rgba(255,255,255,.94);
   border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none;opacity:0;pointer-events:none;
   transform:translateY(-12px);transition:opacity .45s ease .25s,transform .45s ease .25s,border-color .2s,
     left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1)}
 .has-card #card{opacity:1;pointer-events:auto;transform:none}
 #card:hover{border-color:var(--yellow)}
-#card img{width:620px;height:324px;object-fit:cover;border-radius:8px;background:#0f1219;flex:none}
+#card img{width:620px;height:324px;object-fit:cover;border-radius:8px;background:#eef4fb;flex:none}
 #card.noimg img{display:none}
-#card.icon img{object-fit:contain;padding:64px;background:#0f1219 radial-gradient(circle,rgba(255,208,40,.08),transparent 70%)}
+#card.icon img{object-fit:contain;padding:64px;background:#eef4fb radial-gradient(circle,rgba(168,200,236,.08),transparent 70%)}
 #card .txt{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1}
 #card .site{font:700 17px var(--mono);color:var(--yellow);letter-spacing:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #card .ttl{font-size:24px;font-weight:800;line-height:1.4;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 #card.noimg .ttl{font-size:40px;-webkit-line-clamp:3}
-#card .desc{display:none;font-size:20px;line-height:1.5;color:#c9ccd6;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#card .desc{display:none;font-size:20px;line-height:1.5;color:#42536c;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #card.noimg .desc{display:-webkit-box}
 #card .open{margin-top:auto;font:700 16px var(--mono);color:var(--muted);letter-spacing:2px}
-#cam img,#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px}
-#cam video{opacity:0;transition:opacity .16s linear}
-#cam video.on{opacity:1}
+#cam{border:1px solid var(--line)}
 #cam canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:6px}
-#cam [hidden]{display:none}
-#cam .corner{position:absolute;width:44px;height:44px;border:4px solid var(--yellow)}
-#cam .c1{left:-14px;top:-14px;border-right:0;border-bottom:0}#cam .c2{right:-14px;top:-14px;border-left:0;border-bottom:0}
-#cam .c3{left:-14px;bottom:-14px;border-right:0;border-top:0}#cam .c4{right:-14px;bottom:-14px;border-left:0;border-top:0}
-#cam .rec{left:24px;top:20px;position:absolute;font:700 22px var(--mono);letter-spacing:3px;color:var(--text);display:flex;gap:10px;align-items:center;opacity:.85}
-#cam .rec i{width:12px;height:12px;border-radius:50%;background:var(--red)}
+#cam .vlabel{left:28px;top:22px;position:absolute;font:700 22px var(--mono);letter-spacing:3px;color:var(--muted);display:flex;gap:12px;align-items:center}
+#cam .vlabel i{width:12px;height:12px;border-radius:50%;background:var(--pale-pink)}
+.playing #cam .vlabel i{background:var(--red)}
 /* a short name tag on the caster's picture (station.json "caster": her name or her voice); it travels with embeds and screenshots */
-#cam .credit{position:absolute;right:14px;bottom:10px;max-width:calc(100% - 28px);font:500 21px/1.3 var(--jp);color:rgba(233,235,242,.55);text-shadow:0 1px 3px rgba(0,0,0,.8);text-align:right;pointer-events:none}
+#cam .credit{position:absolute;right:18px;bottom:14px;max-width:calc(100% - 36px);font:600 21px/1.3 var(--jp);color:var(--muted);text-align:right;pointer-events:none}
 .has-card #cam .credit{right:10px;bottom:7px;font-size:16px}
 /* caption and progress */
 #cap{left:60px;right:60px;top:952px;height:84px;display:flex;align-items:center;justify-content:center;text-align:center}
-#cap span{font-size:46px;font-weight:800;line-height:1.3;padding:8px 26px;border-radius:10px;background:rgba(0,0,0,.5);
-  text-shadow:0 2px 0 #000;max-width:1800px;transition:opacity .15s}
+#cap span{font-size:48px;font-weight:800;line-height:1.35;padding:10px 30px;border-radius:10px;background:rgba(255,255,255,.92);
+  border:1px solid var(--pale-blue);color:var(--ink);max-width:1800px;transition:opacity .15s}
 #cap span:empty{opacity:0}
-#bar{left:0;right:0;bottom:0;height:8px;background:rgba(255,255,255,.08)}
-#bar b{display:block;height:100%;width:0;background:var(--yellow)}
+#bar{left:0;right:0;bottom:0;height:8px;background:rgba(168,200,236,.35)}
+#bar b{display:block;height:100%;width:0;background:var(--pale-pink)}
 #bar i{position:absolute;top:0;width:3px;height:100%;background:rgba(0,0,0,.6)}
 /* big play button over the stage */
 /* before the first play: the stage is dimmed and still usable (contents, topics); a click elsewhere on it plays */
-#cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3%;background:rgba(7,8,12,.45);pointer-events:none}
+#cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3%;background:rgba(244,248,252,.45);pointer-events:none}
 #cover button{pointer-events:auto;cursor:pointer;border:0}
 #stage{cursor:pointer}
 #cover[hidden]{display:none}
 /* where the viewer stopped last time: the play button goes on from there; "from the start" beside it */
 #cover .resume{position:absolute;left:50%;top:calc(50% + 9.5%);transform:translateX(-50%);display:flex;align-items:center;gap:12px;
-  padding:6px 6px 6px 16px;border-radius:999px;background:rgba(7,8,12,.75);border:1px solid var(--line);color:var(--text);
+  padding:6px 6px 6px 16px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--line);color:var(--text);
   font:600 14px var(--jp);white-space:nowrap;pointer-events:auto}
 #cover .resume[hidden]{display:none}
 #cover .resume button{border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);font:600 13px var(--jp);padding:4px 12px}
 #cover .resume button:hover{color:var(--text);border-color:var(--muted)}
-#cover .play{width:14%;aspect-ratio:1;border-radius:50%;background:var(--yellow);display:grid;place-items:center;box-shadow:0 6px 30px rgba(0,0,0,.5);padding:0}
+#cover .play{width:14%;aspect-ratio:1;border-radius:50%;background:var(--pale-blue);display:grid;place-items:center;box-shadow:0 6px 30px rgba(0,0,0,.5);padding:0}
 #cover svg{width:38%;margin-left:8%;fill:var(--ink)}
 /* a click on the stage: what it just did (play / stop) shows in the middle for a moment and fades */
-#flash{position:absolute;left:50%;top:50%;width:9%;aspect-ratio:1;border-radius:50%;background:rgba(7,8,12,.6);border:2px solid rgba(255,208,40,.5);
+#flash{position:absolute;left:50%;top:50%;width:9%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.85);border:2px solid var(--pale-blue);
   display:grid;place-items:center;opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
 #flash svg{width:34%;fill:var(--yellow)}
 #flash.play svg{margin-left:8%}
@@ -259,13 +253,13 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 #loading{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);font-size:14px;color:var(--muted)}
 /* controls under the stage */
 .controls{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
-.controls button.pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--yellow);display:grid;place-items:center;cursor:pointer;flex:none}
+.controls button.pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--pale-blue);display:grid;place-items:center;cursor:pointer;flex:none}
 .controls button.pp svg{width:16px;fill:var(--ink)}
 .controls #seek{flex:1;accent-color:var(--yellow)}
 /* sound on / off and volume, the slider opens on hover like a video site */
 .sound{display:flex;align-items:center;flex:none}
 .sound button{width:40px;height:40px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--text)}
-.sound button:hover{background:#1a1d27}
+.sound button:hover{background:#e3edf8}
 .sound svg{width:24px;height:24px;fill:currentColor}
 .sound input{width:0;opacity:0;accent-color:var(--yellow);transition:width .2s ease,opacity .2s ease;margin:0}
 .sound:hover input,.sound:focus-within input{width:84px;opacity:1;margin:0 6px 0 2px}
@@ -279,30 +273,30 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 #rate{flex:none;min-width:52px;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);
   font:700 13px var(--mono);cursor:pointer;transition:color .2s,border-color .2s}
 #rate:hover{color:var(--text);border-color:var(--muted)}
-#rate.on{color:var(--ink);background:var(--yellow);border-color:var(--yellow)}
+#rate.on{color:var(--ink);background:var(--pale-pink);border-color:var(--pale-pink)}
 /* share this episode: the link to its share page (share/<date>-<lang>.html, made by tools/share.py) */
 #share{display:flex;align-items:center;gap:6px;flex:none;height:34px;padding:0 14px 0 11px;border:1px solid var(--line);border-radius:999px;
-  background:#12151d;color:var(--text);font:600 13px var(--jp);cursor:pointer}
+  background:#fff;color:var(--text);font:600 13px var(--jp);cursor:pointer}
 #share svg{width:16px;height:16px;fill:currentColor}
 #share:hover{border-color:var(--yellow);color:var(--yellow)}
 #share[hidden]{display:none}
 .sharewrap{position:relative;flex:none}
 #shareMenu{position:absolute;right:0;bottom:calc(100% + 8px);z-index:20;min-width:220px;padding:6px;border:1px solid var(--line);border-radius:14px;
-  background:#12151d;box-shadow:0 12px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:2px}
+  background:#fff;box-shadow:0 12px 30px rgba(34,48,74,.16);display:flex;flex-direction:column;gap:2px}
 #shareMenu[hidden]{display:none}
 #shareMenu button{border:0;border-radius:9px;background:none;color:var(--text);font:600 14px var(--jp);text-align:left;padding:10px 12px;cursor:pointer}
-#shareMenu button:hover,#shareMenu button:focus-visible{background:rgba(255,255,255,.07);color:var(--yellow);outline:none}
+#shareMenu button:hover,#shareMenu button:focus-visible{background:rgba(168,200,236,.22);color:var(--yellow);outline:none}
 #shareMenu button[hidden]{display:none}
 /* under the player, like a video site: the station's icon and name */
 .chan{display:flex;align-items:center;gap:12px;margin:14px 2px 6px}
-.chan .av{width:44px;height:44px;border-radius:50%;background:#1a1d27;border:1px solid var(--line);display:grid;place-items:center;flex:none;overflow:hidden}
+.chan .av{width:44px;height:44px;border-radius:50%;background:#e3edf8;border:1px solid var(--line);display:grid;place-items:center;flex:none;overflow:hidden}
 .chan .av .logo{width:26px;height:24px}
 .chan .av b{font:800 20px var(--jp);color:var(--yellow)}
 .chan .av b:empty,.chan .av .logo[hidden]{display:none}
 .chan .nm{display:flex;flex-direction:column;min-width:0;margin-right:10px}
 .chan .nm b{font:800 16px var(--jp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chan .nm small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chan .how{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(22,25,35,.6);color:var(--text);font:700 13px/1 var(--jp);text-decoration:none}
+.chan .how{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.75);color:var(--text);font:700 13px/1 var(--jp);text-decoration:none}
 .chan .how:hover{border-color:var(--yellow);color:var(--yellow)}
 .chan .how svg{width:16px;height:16px;fill:currentColor}
 .chan .how[hidden]{display:none}
@@ -310,7 +304,7 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 .chan .how.tight span{display:none}
 html.embed .chan{display:none}
 /* embedded in another site (?embed=1): only the screen and the bar under it, as large as the frame allows */
-html.embed body{background:var(--ink)}
+html.embed body{background:#fff}
 html.embed main{max-width:none;padding:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 html.embed #frame{width:min(100%, calc((100vh - 64px) * 16 / 9));margin:0 auto;border-radius:0}
 html.embed .controls{width:min(100%, calc((100vh - 64px) * 16 / 9));margin:6px auto 4px;padding:0 10px;box-sizing:border-box}
@@ -320,12 +314,12 @@ html.embed #sname:hover{text-decoration:underline}
 #now{display:none;font-size:18px;font-weight:700;line-height:1.5;min-height:3em;margin:6px 2px}
 h1{font-size:15px;margin:22px 0 8px;color:var(--muted);font-weight:600}
 .eps a{display:flex;gap:12px;align-items:baseline;padding:8px 10px;border-radius:10px;color:inherit;text-decoration:none}
-.eps a:hover{background:#12151d}.eps a.cur{background:#1a1d27}
+.eps a:hover{background:#fff}.eps a.cur{background:#e3edf8}
 .eps .d{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .eps .len{margin-left:auto;font-size:12px;color:var(--muted)}
 /* heard to the end / stopped partway (kept in this browser) */
 .eps .seen{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
-.eps .seen.done{color:var(--teal);border-color:rgba(63,224,220,.4)}
+.eps .seen.done{color:var(--teal);border-color:rgba(46,127,168,.45)}
 #eplist .ln small{display:block;text-align:right;font:700 15px var(--jp);color:var(--teal);margin-top:4px}
 #eplist .ln small.part{color:var(--muted)}
 /* the news below the player, to read: headline, the points with their details, the sources, and the share image */
@@ -334,10 +328,10 @@ h1{font-size:15px;margin:22px 0 8px;color:var(--muted);font-weight:600}
 .links .item:has(.pic){grid-template-columns:minmax(0,1fr) 260px;grid-template-rows:auto auto 1fr;grid-template-areas:"head pic" "pts pic" "srcs pic"}
 .links .item .jump{grid-area:head;font-size:17px;font-weight:700}
 .links .pic{grid-area:pic;align-self:start}
-.links .pic img{display:block;width:100%;aspect-ratio:1.91;object-fit:cover;border-radius:8px;background:#0f1219}
+.links .pic img{display:block;width:100%;aspect-ratio:1.91;object-fit:cover;border-radius:8px;background:#eef4fb}
 .links .pts{grid-area:pts;list-style:none;margin:10px 0 8px;padding:0 0 0 28px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.65}
 .links .pts b{display:block;font-weight:700}
-.links .pts span{display:block;color:#c9ccd6}
+.links .pts span{display:block;color:#42536c}
 .links .srcs{grid-area:srcs}
 .links .srcs a{display:block;color:inherit;text-decoration:none}
 .links .srcs a:hover small{color:var(--yellow)}
@@ -352,7 +346,7 @@ h1{font-size:15px;margin:22px 0 8px;color:var(--muted);font-weight:600}
 .links small{display:block;font-size:12px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:80vw}
 details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
 summary{cursor:pointer;color:var(--muted);font-size:14px}
-.source{white-space:pre-wrap;font-size:14px;line-height:1.7;color:#d6d8e0}
+.source{white-space:pre-wrap;font-size:14px;line-height:1.7;color:#33455f}
 .talkNote{margin:8px 0 4px;font-size:12px;color:var(--muted)}
 footer{margin-top:24px;font-size:12px;color:var(--muted)}footer a{color:var(--yellow)}
 @media (max-width:700px){ main{padding:10px} #now{display:block} }
@@ -447,12 +441,8 @@ html.phone #share span{display:none}
       <a id="card" target="_blank" rel="noopener noreferrer"><img alt="" referrerpolicy="no-referrer"><div class="txt"><div class="site"></div><div class="ttl"></div><div class="desc"></div><div class="open" id="cardOpen">記事をひらく ↗</div></div></a>
       <div id="wx" hidden><div class="body"></div><div id="wxlist" role="listbox"></div></div>
       <div id="cam">
-        <img id="idle" alt="">
-        <canvas id="charcv" hidden></canvas>
-        <video id="va" muted playsinline preload="auto"></video>
-        <video id="vb" muted playsinline preload="auto"></video>
-        <div class="rec"><i></i>LIVE</div>
-        <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+        <canvas id="wave" width="896" height="768" aria-hidden="true"></canvas>
+        <div class="vlabel"><i></i>VOICE</div>
         <div class="credit" id="camCredit" hidden></div>
       </div>
       <div id="cap"><span></span></div>
@@ -554,158 +544,43 @@ addEventListener("scroll", dockCheck, { passive: true });
 phoneLayout();
 new ResizeObserver(([e]) => { $("stage").style.transform = `scale(${e.contentRect.width / $("stage").offsetWidth})`; }).observe($("frame"));
 
-// ---------- her ----------
-// the character pack (character/character.json):
-//   "clips"   short talking clips that start and end in the still's pose (idle), so they chain without a jump
-//   "sprites" a base image with small mouth / eye images laid on it, drawn through WebGL: a depth map turns the head a
-//             little toward the pointer, the body breathes and the back hair sways (a pseudo Live2D)
-let CHAR = { type: "clips", idle: "idle.webp", talk: [], background: "#161a26" };
-const charUrl = f => `character/${f}`;
-const vids = [$("va"), $("vb")];
-let active = 0, talking = false, lastUnit = "";
-const pickUnit = () => { const c = CHAR.talk.filter(u => u !== lastUnit); lastUnit = c[Math.floor(Math.random() * c.length)] ?? CHAR.talk[0]; return charUrl(lastUnit); };
-function prime(v) { if (CHAR.talk.length) { v.src = pickUnit(); v.load(); } }
-async function loadCharacter() {
-  try { CHAR = { ...CHAR, ...(await (await fetch("character/character.json", { cache: "no-store" })).json()) }; } catch {}
-  document.documentElement.style.setProperty("--cam", CHAR.background);
-  if (CHAR.type === "sprites") { $("idle").hidden = true; vids.forEach(v => v.hidden = true); await initSprites(); }
-  else { $("idle").src = charUrl(CHAR.idle); vids.forEach(prime); }
-}
-vids.forEach((v, i) => v.addEventListener("ended", () => {
-  if (i !== active) return;
-  const next = vids[1 - active];
-  if (talking) { next.currentTime = 0; next.play().catch(() => {}); next.classList.add("on"); }
-  v.classList.remove("on"); active = 1 - active;
-  setTimeout(() => prime(v), 200);
-}));
-function setTalking(on) {
-  if (on === talking) return;
-  talking = on;
-  const v = vids[active];
-  if (on) { v.currentTime = 0; v.play().catch(() => {}); v.classList.add("on"); }
-  else { v.classList.remove("on"); setTimeout(() => { if (!talking) { v.pause(); v.currentTime = 0; } }, 180); }
-}
-
-// ---------- her as sprites ----------
-const SP = { ready: false, key: "", look: [0, 0], pointer: null, pointerAt: -1e9, nextBlink: 0, blinkAt: -1e9, mouth: 0, mouthAt: 0 };
-document.addEventListener("pointermove", e => {
-  const r = $("cam").getBoundingClientRect();
-  SP.pointer = [Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2))),
-                Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * .35)) / (r.height / 2)))];
-  SP.pointerAt = performance.now();
-});
-const MOUTH_HOLD = 80;    // ms a mouth shape is held at least: faster changes read as chattering
-const VERT = "attribute vec2 p; varying vec2 v; void main(){ v = vec2(p.x * .5 + .5, .5 - p.y * .5); gl_Position = vec4(p, 0., 1.); }";
-const FRAG = `precision mediump float;
-uniform sampler2D col, dep; uniform vec2 look; uniform float t, hasDep; uniform vec3 bg; varying vec2 v;
-void main() {
-  vec2 uv = v;
-  float d = hasDep > .5 ? texture2D(dep, uv).r : .5;
-  uv.y += sin(t * 1.7) * .0035 * smoothstep(.45, 1., uv.y);                      // breathing: the body rises a little
-  // the head turns: nearer parts move more. Each pixel is taken from where it came from, found by stepping from near to
-  // far until the depth there is reached, so the outline of the face moves with what is inside it (a mouth stays on the face)
-  if (hasDep > .5) {
-    vec2 off = look * .045, prev = uv - off * .55; float zp = 1., dp = texture2D(dep, prev).r;
-    for (int i = 1; i <= 24; i++) {
-      float z = 1. - float(i) / 24.; vec2 q = uv - off * (z - .45); float dq = texture2D(dep, q).r;
-      if (dq >= z || i == 24) { float a = (zp - dp) / max((zp - dp) + (dq - z), 1e-4); d = mix(dp, dq, a); uv -= off * (mix(zp, z, a) - .45); break; }
-      zp = z; dp = dq;
+// ---------- the voice panel: a waveform that follows the voice ----------
+// Bars from the analyser while it plays; a quiet flat line otherwise. If Web Audio is unavailable
+// (or the voice is cross-origin), speaking intervals drive a gentle synthetic wave instead.
+// Drawing never touches playback: any failure here only flattens the picture.
+const waveCv = $("wave"), waveCx = waveCv.getContext("2d");
+function drawWave(now, speaking) {
+  try {
+    const W = waveCv.width, H = waveCv.height, mid = H / 2;
+    waveCx.clearRect(0, 0, W, H);
+    waveCx.fillStyle = "#eef4fb"; waveCx.fillRect(0, 0, W, H);
+    const bars = 72, gap = W / bars, bw = Math.max(3, gap * 0.52);
+    let amps = null;
+    if (VOICE.an && !audio.paused) {
+      VOICE.an.getFloatTimeDomainData(VOICE.buf);
+      amps = [];
+      const step = Math.floor(VOICE.buf.length / bars);
+      for (let i = 0; i < bars; i++) {
+        let peak = 0;
+        for (let j = i * step; j < (i + 1) * step; j++) peak = Math.max(peak, Math.abs(VOICE.buf[j]));
+        amps.push(Math.min(1, peak * 1.6));
+      }
     }
-  } else uv -= look * (d - .45) * .045;
-  float hair = hasDep > .5 ? smoothstep(.42, .16, d) * smoothstep(.25, .95, uv.y) : 0.;   // back hair (far in depth)
-  uv.x += sin(t * 1.25 + uv.y * 4.) * .006 * hair;                               // sways, more toward the tips
-  vec4 c = texture2D(col, uv);                                                   // premultiplied
-  gl_FragColor = vec4(c.rgb + bg * (1. - c.a), 1.);
-}`;
-// an image of the character; one retry, since a busy server can drop one of the many small requests
-const loadImg = (src, tries = 2) => new Promise((ok, ng) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ng; i.src = charUrl(src); })
-  .catch(e => tries > 1 ? loadImg(src, tries - 1) : Promise.reject(e));
-async function initSprites() {
-  const [w, h] = CHAR.size;
-  SP.base = await loadImg(CHAR.base);
-  SP.depth = CHAR.depth ? await loadImg(CHAR.depth).catch(() => null) : null;
-  SP.parts = {};
-  // a part that does not load is left out (that eye or mouth just does not change), not the whole character
-  await Promise.all(Object.entries(CHAR.parts || {}).map(async ([k, p]) => {
-    const img = await loadImg(p.src).catch(() => null); if (img) SP.parts[k] = { img, x: p.x, y: p.y }; }));
-  SP.comp = Object.assign(document.createElement("canvas"), { width: w, height: h });
-  SP.cx = SP.comp.getContext("2d");
-  const cv = $("charcv"); cv.width = w; cv.height = h; cv.hidden = false;
-  const gl = SP.gl = cv.getContext("webgl", { alpha: false, antialias: false });
-  if (gl) {
-    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
-    const pr = SP.prog = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr); gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const tex = (unit, img) => {
-      const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
-      for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-      if (img) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-      return t;
-    };
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    SP.colTex = tex(0, null); SP.depTex = tex(1, SP.depth);
-    gl.uniform1i(gl.getUniformLocation(pr, "col"), 0); gl.uniform1i(gl.getUniformLocation(pr, "dep"), 1);
-    gl.uniform1f(gl.getUniformLocation(pr, "hasDep"), SP.depth ? 1 : 0);
-    const bg = CHAR.background.match(/\w\w/g).map(x => parseInt(x, 16) / 255);
-    gl.uniform3f(gl.getUniformLocation(pr, "bg"), ...bg);
-    SP.u = { look: gl.getUniformLocation(pr, "look"), t: gl.getUniformLocation(pr, "t") };
-  }
-  SP.ready = true;
-}
-// which small images lie on the base right now
-function compose(layers) {
-  const key = layers.join(",");
-  if (key === SP.key) return;
-  SP.key = key;
-  const c = SP.cx; c.clearRect(0, 0, SP.comp.width, SP.comp.height); c.drawImage(SP.base, 0, 0);
-  for (const n of layers) { const p = SP.parts[n]; if (p) c.drawImage(p.img, p.x, p.y); }
-  if (SP.gl) { const gl = SP.gl; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, SP.colTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, SP.comp); }
-}
-function spriteFrame(t, now, speaking, kind) {
-  if (!SP.ready) return;
-  // mouth: measured from the voice as it plays; else the episode's precomputed levels; else a simple flap
-  let want = 0;
-  if (speaking) {
-    const lv = ep?.mouth, live = voiceLevel();
-    want = live !== null ? live : lv ? +(lv.levels[Math.floor(t * lv.fps)] || 0) : (Math.floor(now / 160) % 3 === 0 ? 1 : 2);
-  }
-  // change shape only after holding the current one a while, and one step at a time (closed <-> half <-> open)
-  if (want !== SP.mouth && now - SP.mouthAt >= MOUTH_HOLD) { SP.mouth += Math.sign(want - SP.mouth); SP.mouthAt = now; }
-  const m = SP.mouth;
-  // she watches what the viewer is looking at (the link card, an opened detail), wherever the layout has put it: her eyes
-  // go there, and so does her body unless the pointer moved lately (then the body turns to the pointer); else she sways a little
-  const st = $("stage").classList, opened = $("panel").querySelector("li.open .detail");
-  const watch = st.contains("has-card") && $("card").matches(":hover") ? $("card")
-    : opened || (st.contains("has-card") ? $("card") : null);
-  let gaze = null;
-  if (watch) {
-    const a = watch.getBoundingClientRect(), c = $("cam").getBoundingClientRect();
-    gaze = [(a.x + a.width / 2 - c.x - c.width / 2) / (c.width / 2), (a.y + a.height / 2 - c.y - c.height / 2) / (c.height / 2)]
-      .map(v => Math.max(-1, Math.min(1, v)));
-  }
-  const target = now - SP.pointerAt < 4000 && SP.pointer ? SP.pointer
-    : gaze || [Math.sin(now / 2300) * .25, Math.sin(now / 3100) * .15];
-  SP.look = SP.look.map((v, i) => v + (target[i] - v) * .07);
-  // a blink: half closed, closed, half closed (without a "half" image: closed only); now and then a double blink
-  if (now > SP.nextBlink) { SP.blinkAt = now; SP.nextBlink = now + (Math.random() < .15 ? 260 : 2200 + Math.random() * 4000); }
-  const bt = now - (SP.blinkAt ?? -1e9), half = CHAR.eye?.half;
-  const blinkEye = bt < 40 ? half || CHAR.eye?.blink : bt < 120 ? CHAR.eye?.blink : bt < 170 ? half : null;
-  // she smiles for the goodbye: an expression names an eye and / or a mouth image ({eye, mouth}; older packs: [eye, mouth])
-  const ex = kind === "closing" ? CHAR.expressions?.smile : null;
-  const exEye = Array.isArray(ex) ? ex[0] : ex?.eye, exMouth = Array.isArray(ex) ? ex[1] : ex?.mouth;
-  const eye = exEye || blinkEye || (gaze?.[0] < -.4 ? CHAR.eye?.left : gaze?.[0] > .4 ? CHAR.eye?.right : null);
-  const mouth = m ? CHAR.mouth?.[m] : exMouth;
-  compose([eye, mouth].filter(Boolean));
-  if (SP.gl) {
-    const gl = SP.gl;
-    gl.uniform2f(SP.u.look, SP.look[0], SP.look[1] * .6); gl.uniform1f(SP.u.t, now / 1000);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  } else {
-    const c = $("charcv").getContext("2d"); c.fillStyle = CHAR.background; c.fillRect(0, 0, SP.comp.width, SP.comp.height); c.drawImage(SP.comp, 0, 0);
-  }
+    for (let i = 0; i < bars; i++) {
+      let a;
+      if (amps) a = amps[i];
+      else if (speaking) a = 0.16 + 0.13 * Math.abs(Math.sin(now / 210 + i * 0.55)) * Math.abs(Math.sin(now / 470 + i * 0.13));
+      else a = 0.012;
+      const h = Math.max(4, a * (H * 0.72));
+      waveCx.fillStyle = a > 0.55 ? "#e58aa8" : "#7fb0dd";
+      const x = i * gap + (gap - bw) / 2;
+      waveCx.beginPath();
+      waveCx.roundRect(x, mid - h / 2, bw, h, bw / 2);
+      waveCx.fill();
+    }
+    waveCx.fillStyle = "rgba(34,48,74,.25)";
+    waveCx.fillRect(0, mid - 1, W, 2);
+  } catch {}
 }
 
 // ---------- slides ----------
@@ -858,15 +733,14 @@ $("card").addEventListener("click", () => audio.pause());
 // ---------- the clock: everything follows the audio position ----------
 function tick(now) {
   const speakingAt = t => !audio.paused && speech.some(([a, b]) => t >= a && t < b);
-  if (CHAR.type === "sprites") spriteFrame(audio.currentTime, now, ep && speakingAt(audio.currentTime), ep?.segments[curPart]?.kind);
+  drawWave(now, !!(ep && speakingAt(audio.currentTime)));
   if (ep) {
     const t = audio.currentTime, dur = ep.seconds;
     const part = Math.max(0, ep.segments.findIndex(s => t >= s.start && t < s.end));
-    showPart(t >= dur - 0.05 ? ep.segments.length - 1 : part);
+    try { showPart(t >= dur - 0.05 ? ep.segments.length - 1 : part); } catch (e) { console.warn("slide", e); }
     const line = ep.lines_timed.find(l => t >= l.start && t < l.end + 0.3);
     const cap = line ? line.show : "";
     if ($("cap").firstChild.textContent !== cap) { $("cap").firstChild.textContent = cap; $("now").textContent = cap; }
-    if (CHAR.type !== "sprites") setTalking(speakingAt(t));
     $("bar").firstChild.style.width = (t / dur * 100) + "%";
     if (!seeking) $("seek").value = Math.round(t / dur * 1000);
     $("time").textContent = `${mmss(t)} / ${mmss(dur)}`;
@@ -933,7 +807,7 @@ document.addEventListener("keydown", e => {
   if (e.code === "KeyM") setMuted(!SOUND.muted);
 });
 
-// ---------- the voice through Web Audio (for the mouth) ----------
+// ---------- the voice through Web Audio (for the waveform) ----------
 // Only for a voice on this site: a voice from another site without CORS would play silent through Web Audio.
 // The element itself then stays at full volume; on / off and volume are applied by a gain after the analyser.
 const VOICE = { ctx: null, an: null, gain: null, buf: null, ref: -30, db: -60 };
@@ -951,18 +825,6 @@ function routeVoice() {
   } catch {}
 }
 audio.addEventListener("play", () => { routeVoice(); VOICE.ctx?.resume(); });
-// 0 closed / 1 half / 2 open from the loudness now, against this voice's own loud level (it adapts to any voice)
-function voiceLevel() {
-  if (!VOICE.an) return null;
-  VOICE.an.getFloatTimeDomainData(VOICE.buf);
-  let e = 0; for (const v of VOICE.buf) e += v * v;
-  const now = 10 * Math.log10(e / VOICE.buf.length + 1e-12);
-  VOICE.db += (now - VOICE.db) * (now > VOICE.db ? .6 : .3);   // rises quickly, falls slowly: no flutter
-  VOICE.ref = Math.max(VOICE.db, VOICE.ref - .02);   // follows the loud parts, sinks slowly in the quiet
-  const db = VOICE.db;
-  return db < VOICE.ref - 22 ? 0 : db < VOICE.ref - 5 ? 1 : 2;
-}
-
 // ---------- sound on / off and volume (remembered in this browser) ----------
 const SOUND_KEY = "monoradio.sound";
 const SOUND = { muted: false, volume: 1 };
@@ -994,8 +856,18 @@ async function load(date, lang = LANG, at = 0) {
   const name = L ? `${date}-${L}` : date;
   savePos(true);   // the episode being left: where it stopped
   ep = await (await fetch(`episodes/${name}.json`, { cache: "no-store" })).json();
+  // segments written without kind/index/end (label + start only): infer them, so the slides and clock still work
+  if (ep.segments?.some(x => !x.kind)) {
+    let news = 0;
+    ep.segments = ep.segments.map((x, i, a) => ({
+      ...x,
+      kind: x.kind || (i === 0 ? "opening" : i === a.length - 1 ? "closing" : "news"),
+      index: x.index ?? (i > 0 && i < a.length - 1 ? news++ : null),
+      end: x.end ?? (a[i + 1]?.start ?? ep.seconds),
+    }));
+  }
   setLang(L || ep.lang || STATION.language || LANG);
-  // speech intervals; short pauses inside a part count as speaking, so her mouth does not flicker shut
+  // speech intervals; short pauses inside a part count as speaking, so the waveform does not flicker flat
   speech = [];
   for (const l of ep.lines_timed) {
     const last = speech[speech.length - 1];
@@ -1264,8 +1136,7 @@ async function loadStation() {
   }
 }
 async function init() {
-  // the show plays even if the character cannot be drawn
-  await Promise.all([loadStation(), loadCharacter().catch(e => console.warn("character", e))]);
+  await loadStation();
   wxLoad();
   let r = 1; try { r = +localStorage.getItem("rate") || 1; } catch {}
   setRate(RATES.includes(r) ? r : 1);
